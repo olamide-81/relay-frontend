@@ -90,7 +90,7 @@ const VOL = ['Under €100k', '€100k – €1M', '€1M – €10M', 'Over €
 const TL = ['This month', 'Next quarter', 'In 6 months', 'Exploring']
 const ST = {
   submitted: ['Submitted', '#8fb8ff'],
-  sourcing: ['Sourcing', '#f2c14e'],
+  sourcing: ['Matching', '#f2c14e'],
   ready: ['Options ready', '#6fe3b4'],
   intro: ['Intros requested', '#d4d6da'],
   closed: ['Closed', '#3a3c40'],
@@ -111,7 +111,7 @@ const INIT = [
     status: 'ready',
     updated: 'Today',
     dates: ['Oct 19', 'Oct 20', 'Today'],
-    repliedBy: 'Daniel, Relay Sourcing',
+    repliedBy: 'Daniel, Relay',
     relayNote:
       'Three banks outside the Directory that actively onboard EMIs for USD and EUR correspondent flows. All three have confirmed appetite for your profile. Pick the ones you’d like to meet and we’ll make warm intros.',
     options: [
@@ -186,7 +186,7 @@ const INIT = [
     status: 'intro',
     updated: 'Oct 14',
     dates: ['Oct 6', 'Oct 7', 'Oct 10', 'Oct 14'],
-    repliedBy: 'Priya, Relay Sourcing',
+    repliedBy: 'Priya, Relay',
     picked: ['o2'],
     relayNote: 'Two liquidity providers that offer forwards to mid market fintechs without a minimum notional.',
     options: [
@@ -282,7 +282,7 @@ class Component extends DCLogic {
     return {
       how: [
         { n: '01', t: 'Describe the need', d: 'Category, markets, currencies and volume.' },
-        { n: '02', t: 'Relay sources options', d: 'Vetted Providers outside the Directory.' },
+        { n: '02', t: 'Relay finds options', d: 'Vetted partners from our network.' },
         { n: '03', t: 'Pick and get introduced', d: 'Choose who to meet. We make the intro.' },
       ],
       tabs: [tab('all', 'All'), tab('active', 'In progress'), tab('ready', 'Options ready'), tab('done', 'Done')],
@@ -295,7 +295,7 @@ class Component extends DCLogic {
           picked = r.picked ?? []
         const steps = [
           ['Request sent to Relay', 0],
-          ['Relay is sourcing', 1],
+          ['Relay is matching', 1],
           ['Options shared', 2],
           ['Intros requested', 3],
         ]
@@ -398,7 +398,7 @@ class Component extends DCLogic {
           },
           more: () => {
             upd(r.code, { status: 'sourcing', updated: 'Just now', dates: r.dates.slice(0, 2) })
-            toast('Back to sourcing', 'info', 'Relay will look for more options.')
+            toast('Back to matching', 'info', 'Relay will look for more options.')
           },
         }
       }),
@@ -484,7 +484,7 @@ class Component extends DCLogic {
             ? F.markets.length
               ? `${F.markets.length} market${F.markets.length === 1 ? '' : 's'} selected`
               : 'Pick at least one market'
-            : 'Sent to the Relay Sourcing team',
+            : 'Sent to the Relay team',
       backLabel: S.step === 1 ? 'Cancel' : 'Back',
       back: () => (S.step === 1 ? this.setState({ modal: false }) : this.setState({ step: S.step - 1 })),
       nextLabel: S.step === 3 ? 'Send to Relay' : 'Continue',
@@ -521,7 +521,7 @@ class Component extends DCLogic {
             step: 1,
           }
         })
-        toast('Sourcing request sent', 'success', 'Relay will reply with options, usually within two business days.')
+        toast('Request sent', 'success', 'Relay will reply with options, usually within two business days.')
       },
     }
   }
@@ -576,9 +576,9 @@ function template(v0, self) {
             }}
           >
             {' '}
-            <span style={{ fontSize: '13.5px', fontWeight: '500' }}>Can’t find it in the Directory?</span>{' '}
+            <span style={{ fontSize: '13.5px', fontWeight: '500' }}>Need a partner?</span>{' '}
             <span style={{ fontSize: '12.5px', lineHeight: '1.5', color: '#8a8f98', textWrap: 'pretty' }}>
-              Relay searches its wider network of vetted Providers for you.
+              Tell Relay what you need. We’ll come back with vetted options.
             </span>{' '}
           </div>{' '}
           {list(v0.how).map((it1, i1) => {
@@ -1249,7 +1249,7 @@ function template(v0, self) {
                 <div style={{ padding: '56px 24px', textAlign: 'center' }}>
                   <div style={{ fontSize: '13.5px', fontWeight: '500' }}>Nothing here yet</div>
                   <div style={{ fontSize: '12.5px', color: '#62666d', marginTop: '4px' }}>
-                    Sourcing requests you send to Relay are tracked in this list.
+                    Partner requests you send to Relay are tracked in this list.
                   </div>
                 </div>
               </>
@@ -1278,7 +1278,7 @@ function template(v0, self) {
             }}
           >
             {' '}
-            <span style={{ flex: '1', fontSize: '15px', fontWeight: '500' }}>Request sourcing</span>{' '}
+            <span style={{ flex: '1', fontSize: '15px', fontWeight: '500' }}>Find a partner</span>{' '}
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               {' '}
               {list(v0.steps).map((it1, i1) => {
@@ -1656,7 +1656,7 @@ function template(v0, self) {
           open={v0.wdAsk}
           tone="neutral"
           title="Withdraw this request?"
-          body="Relay will stop sourcing for it. You can send a new request any time."
+          body="Relay will stop looking for a partner. You can send a new request any time."
           confirmLabel="Withdraw"
           item={v0.wdItem}
           itemKind={v0.wdKind}

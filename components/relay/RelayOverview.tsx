@@ -695,7 +695,7 @@ function template(v0, self) {
           >
             {' '}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '13.5px', fontWeight: '500' }}>Sourcing</span>
+              <span style={{ fontSize: '13.5px', fontWeight: '500' }}>Find a Partner</span>
               <span
                 style={{
                   fontSize: '11px',
@@ -710,8 +710,7 @@ function template(v0, self) {
               </span>
             </div>{' '}
             <div style={{ fontSize: '13px', lineHeight: '1.5', color: '#8a8f98', textWrap: 'pretty' }}>
-              Can’t find the Provider you need? Tell Relay and we’ll come back with vetted options from outside the
-              Directory.
+              Tell Relay the partner you need. We’ll come back with vetted options while the Directory is being confirmed.
             </div>{' '}
             <span
               onClick={v0.askSource}
@@ -743,7 +742,7 @@ function template(v0, self) {
               >
                 <path d="M12 5v14M5 12h14" />
               </svg>
-              Request sourcing
+              Find a partner
             </span>{' '}
           </div>{' '}
           <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -826,7 +825,7 @@ function template(v0, self) {
                 >
                   <div style={{ fontSize: '13px', fontWeight: '500' }}>Nothing here yet</div>
                   <div style={{ fontSize: '12.5px', color: '#62666d', marginTop: '4px' }}>
-                    Sourcing requests you send to Relay are tracked here.
+                    Partner requests you send to Relay are tracked here.
                   </div>
                 </div>
               </>
@@ -852,7 +851,7 @@ function template(v0, self) {
               }}
               className={'dcp-1yyotay'}
             >
-              View directory
+              Coming soon
               <svg
                 width="12"
                 height="12"

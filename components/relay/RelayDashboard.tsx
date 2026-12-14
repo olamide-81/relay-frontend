@@ -35,6 +35,8 @@ import RelayOverview from './RelayOverview'
 import RelayInbox from './RelayInbox'
 import RelayCompare from './RelayCompare'
 import RelayDirectory from './RelayDirectory'
+import RelayDirectorySoon from './RelayDirectorySoon'
+import { DIRECTORY_COMING_SOON } from '@/lib/launch'
 import RelayProviders from './RelayProviders'
 import RelayShortlists from './RelayShortlists'
 import RelayProvider from './RelayProvider'
@@ -447,16 +449,20 @@ function template(v0, self) {
             {v0.is?.directory ? (
               <>
                 {' '}
-                <RelayDirectory
-                  app={v0.app}
-                  query={v0.params?.q}
-                  queryKey={v0.params?.t}
-                  onOpenProvider={v0.openProvider}
-                  onNavigate={v0.onNavigate}
-                  onCompare={v0.onCompare}
-                  onAddToShortlist={v0.addToShortlist}
-                  onUpgrade={v0.openUpgrade}
-                />{' '}
+                {DIRECTORY_COMING_SOON ? (
+                  <RelayDirectorySoon onNavigate={v0.onNavigate} />
+                ) : (
+                  <RelayDirectory
+                    app={v0.app}
+                    query={v0.params?.q}
+                    queryKey={v0.params?.t}
+                    onOpenProvider={v0.openProvider}
+                    onNavigate={v0.onNavigate}
+                    onCompare={v0.onCompare}
+                    onAddToShortlist={v0.addToShortlist}
+                    onUpgrade={v0.openUpgrade}
+                  />
+                )}{' '}
               </>
             ) : null}{' '}
             {v0.is?.providers ? (

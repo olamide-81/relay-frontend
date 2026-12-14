@@ -31,6 +31,7 @@ import {
 import RelayAppIcon from './RelayAppIcon'
 
 import { wireTopbar, topbarVals, searchVals } from '@/lib/dc/wiring'
+import { DIRECTORY_COMING_SOON } from '@/lib/launch'
 
 const NOTES = [
   {
@@ -141,7 +142,10 @@ class Component extends DCLogic {
       },
       openSearch: () => {
         this.setState({ menu: null })
-        this.props.onNavigate?.('directory')
+        this.props.onNavigate?.(
+          DIRECTORY_COMING_SOON ? 'requests' : 'directory',
+          DIRECTORY_COMING_SOON ? { view: 'sourcing', compose: true } : undefined,
+        )
       },
       anyMenu: !!S.menu,
       closeMenus: () => this.setState({ menu: null }),
@@ -702,7 +706,7 @@ function template(v0, self) {
           <span
             data-r="m-show"
             onClick={v0.openSearch}
-            title="Search Providers"
+            title={DIRECTORY_COMING_SOON ? 'Find a partner' : 'Search Providers'}
             style={{
               display: 'none',
               width: '34px',
@@ -759,7 +763,7 @@ function template(v0, self) {
                 onFocus={v0.onFocus}
                 onBlur={v0.onBlur}
                 onKeyDown={v0.appSearchKey}
-                placeholder="Search Providers…"
+                placeholder={DIRECTORY_COMING_SOON ? 'Find a partner…' : 'Search Providers…'}
                 style={{
                   flex: '1',
                   minWidth: '0',

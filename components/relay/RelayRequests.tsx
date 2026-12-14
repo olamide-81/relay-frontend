@@ -77,7 +77,7 @@ const REPLY =
   'Thanks for reaching out through Relay. We’d be happy to help — I’ve shared sandbox credentials and a few times for a call. Looking forward to speaking.'
 class Component extends DCLogic {
   state = {
-    view: this.props.view === 'sourcing' ? 'sourcing' : 'providers',
+    view: this.props.view === 'providers' || this.props.provider ? 'providers' : 'sourcing',
     composeN: 0,
     open: null,
     cancelAsk: false,
@@ -109,7 +109,9 @@ class Component extends DCLogic {
   componentDidUpdate(prev) {
     if (prev.compose !== this.props.compose && this.props.compose) this.setState({ composeUsed: false })
     if (prev.view !== this.props.view && this.props.view)
-      this.setState({ view: this.props.view === 'sourcing' ? 'sourcing' : 'providers' })
+      this.setState({
+        view: this.props.view === 'providers' || this.props.provider ? 'providers' : 'sourcing',
+      })
     if (prev.provider !== this.props.provider && this.props.provider)
       this.setState({ modal: true, step: 2, picks: [this.props.provider] })
   }
@@ -161,11 +163,11 @@ class Component extends DCLogic {
     return {
       isSourcing: src,
       isProviders: !src,
-      views: [vw('providers', 'To Providers', false), vw('sourcing', 'Sourcing', true)],
+      views: [vw('providers', 'To Providers', false), vw('sourcing', 'Find a Partner', true)],
       sub: src
-        ? 'Ask Relay to find Providers that aren’t in the Directory yet.'
+        ? 'Tell Relay the partner you need. We’ll come back with vetted options.'
         : 'Intros, pricing and sandbox requests sent to Providers through Relay.',
-      newLabel: src ? 'Request sourcing' : 'New request',
+      newLabel: src ? 'Find a partner' : 'New request',
       newClick: () =>
         src
           ? this.setState((s) => ({ composeN: s.composeN + 1 }))
@@ -903,7 +905,7 @@ function template(v0, self) {
                   }}
                   className={'dcp-1yyotay'}
                 >
-                  Ask Relay to source one
+                  Find a partner
                 </span>
               </div>{' '}
             </>

@@ -28,6 +28,7 @@ import {
   userAvatar,
   holeText,
 } from '@/lib/dc/runtime'
+import { DIRECTORY_COMING_SOON } from '@/lib/launch'
 
 const DEFAULT_FAVS = [
   { id: 'f1', label: 'EUR → USD payouts', kind: 'corridor' },
@@ -124,6 +125,7 @@ class Component extends DCLogic {
       go,
       favs,
       favsEmpty: favs.length === 0,
+      findPartner: () => this.props.onNavigate?.('requests', { view: 'sourcing', compose: true }),
       leaveFav: () => this.setState({ hoverFav: null }),
       restoreFavs: () =>
         this.props.onRestoreFavs ? this.props.onRestoreFavs() : this.setState({ favs: DEFAULT_FAVS }),
@@ -351,7 +353,21 @@ function template(v0, self) {
                 </svg>{' '}
                 <span style={{ flex: '1', fontSize: '13.5px', fontWeight: '500', letterSpacing: '-0.006em' }}>
                   Directory
-                </span>{' '}
+                </span>
+                {DIRECTORY_COMING_SOON ? (
+                  <span
+                    style={{
+                      fontSize: '10px',
+                      fontWeight: '500',
+                      padding: '1px 5px',
+                      borderRadius: '4px',
+                      color: '#8a8f98',
+                      background: 'rgba(255,255,255,.06)',
+                    }}
+                  >
+                    Soon
+                  </span>
+                ) : null}{' '}
               </div>{' '}
               <div
                 onClick={v0.go?.providers}
@@ -747,7 +763,7 @@ function template(v0, self) {
                     <div style={{ display: 'flex', gap: '6px', marginTop: '6px' }}>
                       {' '}
                       <span
-                        onClick={v0.go?.directory}
+                        onClick={v0.findPartner}
                         style={{
                           height: '24px',
                           padding: '0 9px',
@@ -763,7 +779,7 @@ function template(v0, self) {
                         }}
                         className={'dcp-10t4ve8'}
                       >
-                        Browse directory
+                        Find a partner
                       </span>{' '}
                       <span
                         onClick={v0.restoreFavs}

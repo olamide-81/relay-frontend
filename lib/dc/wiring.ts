@@ -10,6 +10,7 @@
  * written back with `quiet()` so they don't echo.
  */
 import { appApi, type MemberRow, type PipelineRow, type SourcingRow } from '@/lib/api/app'
+import { DIRECTORY_COMING_SOON } from '@/lib/launch'
 import { forgotPassword } from '@/lib/api/auth'
 import { ApiError } from '@/lib/api/simulate'
 import { PRICE } from '@/lib/site-content'
@@ -250,11 +251,16 @@ export function searchVals(this: any) {
     this.searchRef.current?.blur()
     this.props.onNavigate?.(page, params)
   }
-  const toDirectory = () => nav('directory', { q: S.query.trim(), t: Date.now() })
+  const toDirectory = () =>
+    DIRECTORY_COMING_SOON
+      ? nav('requests', { view: 'sourcing', compose: true })
+      : nav('directory', { q: S.query.trim(), t: Date.now() })
   if (!q) return { appSearchOpen: false, appResults: [], appSearchKey: () => {} }
 
   const rank = (s: string) => (s.startsWith(q) ? 0 : s.split(/\s+/).some((w) => w.startsWith(q)) ? 1 : s.includes(q) ? 2 : 9)
-  const providers = (RELAY.providers as any[])
+  const providers = DIRECTORY_COMING_SOON
+    ? []
+    : (RELAY.providers as any[])
     .map((p) => ({ p, r: Math.min(rank(p.name.toLowerCase()), rank(`${p.cat} ${p.hq} ${p.region}`.toLowerCase()) + 3) }))
     .filter((x) => x.r < 9)
     .sort((a, b) => a.r - b.r || b.p.score - a.p.score)
@@ -266,7 +272,9 @@ export function searchVals(this: any) {
     kind,
     go: () => nav(key),
   }))
-  const all = { label: `Search the directory for “${S.query.trim()}”`, meta: 'Enter', kind: 'globe', go: toDirectory }
+  const all = DIRECTORY_COMING_SOON
+    ? { label: `Find a partner for “${S.query.trim()}”`, meta: 'Enter', kind: 'globe', go: toDirectory }
+    : { label: `Search the directory for “${S.query.trim()}”`, meta: 'Enter', kind: 'globe', go: toDirectory }
   const items = [...providers, ...pages, all]
   const hi = Math.min(S.hi ?? 0, items.length - 1)
   const row = (it: any, i: number) => ({
@@ -492,7 +500,7 @@ export function requestsVals(this: any, v: any) {
 /** Status labels and dots, as in the Relay Sourcing design. */
 export const SOURCING_STATUS: Record<string, [string, string]> = {
   submitted: ['Submitted', '#8fb8ff'],
-  sourcing: ['Sourcing', '#f2c14e'],
+  sourcing: ['Matching', '#f2c14e'],
   ready: ['Options ready', '#6fe3b4'],
   intro: ['Intros requested', '#d4d6da'],
   closed: ['Closed', '#3a3c40'],
