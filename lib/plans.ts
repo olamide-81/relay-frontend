@@ -8,8 +8,8 @@ export const PLAN_LABEL: Record<PlanId, string> = {
 
 export const PLAN_PRICE: Record<PlanId, { month: string; annual: string; per: string }> = {
   free: { month: '$0', annual: '$0', per: 'forever' },
-  pro: { month: '$499', annual: '$416', per: 'per month' },
-  proMax: { month: '$1,290', annual: '$1,075', per: 'per month' },
+  pro: { month: '$20', annual: '$20', per: 'per month' },
+  proMax: { month: '$20', annual: '$20', per: 'per month' },
 }
 
 export const planCards = [
@@ -20,12 +20,12 @@ export const planCards = [
     annual: '$0',
     per: 'forever',
     badge: '',
-    desc: 'Enough to see if Relay is real. Five providers, two in compare.',
+    desc: 'Ask Relay for a partner. The ones we send stay yours.',
     features: [
-      '5 providers in Directory',
-      'Compare 2 of those 5',
-      '1 shortlist',
-      '2 intro requests per month',
+      '3 open partner requests at a time',
+      'Compare the providers Relay sends you',
+      '3 intro requests a month',
+      'Providers we send stay unlocked',
     ],
     foot: 'No card required.',
     variant: 'dark' as const,
@@ -33,17 +33,16 @@ export const planCards = [
   {
     id: 'pro' as const,
     name: 'Pro',
-    price: '$499',
-    annual: '$416',
+    price: '$20',
+    annual: '$20',
     per: 'per month',
-    badge: 'MOST TEAMS',
-    desc: 'The full catalog, scored your way, when you are ready to decide.',
+    badge: '',
+    desc: 'The provider catalogue, and unlimited intros.',
     features: [
-      'Every live provider',
-      'Compare up to 4 at a time',
-      'Unlimited shortlists and intros',
-      'Custom score weighting',
-      'CSV and PDF export',
+      'Every provider in the catalogue',
+      'Unlimited compare',
+      'Unlimited partner requests',
+      'Unlimited intro requests',
     ],
     foot: 'Annual billing saves two months.',
     variant: 'light' as const,
@@ -69,10 +68,10 @@ export const planCards = [
 ]
 
 export const planMatrix = [
-  { feature: 'Providers visible', free: '5', pro: 'All live', proMax: 'All live' },
-  { feature: 'Compare at once', free: '2', pro: '4', proMax: '4' },
-  { feature: 'Shortlists', free: '1', pro: 'Unlimited', proMax: 'Shared' },
-  { feature: 'Intro requests', free: '2 / month', pro: 'Unlimited', proMax: 'Unlimited' },
+  { feature: 'Providers visible', free: 'Ones Relay sends', pro: 'Catalogue', proMax: 'Catalogue' },
+  { feature: 'Compare', free: 'Unlocked providers', pro: 'Unlimited', proMax: 'Unlimited' },
+  { feature: 'Partner requests', free: '3 open', pro: 'Unlimited', proMax: 'Unlimited' },
+  { feature: 'Intro requests', free: '3 / month', pro: 'Unlimited', proMax: 'Unlimited' },
   { feature: 'Custom weighting', free: 'Yes', pro: 'Yes', proMax: 'Yes' },
   { feature: 'Export (CSV, PDF)', free: '—', pro: 'Yes', proMax: 'Yes' },
   { feature: 'Seats', free: '1', pro: '1', proMax: '5 included' },

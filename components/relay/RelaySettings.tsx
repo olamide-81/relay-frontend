@@ -43,7 +43,7 @@ const SECTIONS = {
 }
 const NAV = [
   ['Account', ['general', 'notifications', 'security']],
-  ['Workspace', ['members', 'billing', 'api']],
+  ['Workspace', ['billing', 'api']],
 ]
 const ICONS = {
   general: ['M20 7h-9', 'M14 17H5', 'M17 17a3 3 0 1 0 6 0 3 3 0 1 0-6 0', 'M3 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0'],
@@ -377,20 +377,13 @@ class Component extends DCLogic {
         fg: S.cycle === k ? '#f7f8f8' : '#8a8f98',
       })),
       plans: [
-        plan('Free', '€0', 'forever', ['5 compares a month', '3 intro requests', 'Directory search'], 'Downgrade'),
+        plan('Free', '$0', 'forever', ['3 open partner requests', 'Compare providers Relay sends you', '3 intro requests a month'], 'Downgrade'),
         plan(
           'Pro',
-          yr ? '€39' : '€49',
-          'per seat / month',
-          ['Unlimited compares and intros', 'Market signals and licence watch', 'FX benchmarks and exports'],
+          '$20',
+          'per month',
+          ['Full provider catalogue', 'Unlimited compare', 'Unlimited intros and partner requests'],
           'Upgrade to Pro',
-        ),
-        plan(
-          'Enterprise',
-          'Custom',
-          '',
-          ['SSO and audit log', 'API access at volume', 'Dedicated analyst'],
-          'Contact sales',
         ),
       ],
       keys: S.keys.map(([id, name, masked, meta]) => ({

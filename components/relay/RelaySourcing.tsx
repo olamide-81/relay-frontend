@@ -579,6 +579,7 @@ function template(v0, self) {
             <span style={{ fontSize: '13.5px', fontWeight: '500' }}>Need a partner?</span>{' '}
             <span style={{ fontSize: '12.5px', lineHeight: '1.5', color: '#8a8f98', textWrap: 'pretty' }}>
               Tell Relay what you need. We’ll come back with vetted options.
+              {v0.partnerNote ? ` ${v0.partnerNote}` : ''}
             </span>{' '}
           </div>{' '}
           {list(v0.how).map((it1, i1) => {

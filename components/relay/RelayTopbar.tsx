@@ -31,7 +31,6 @@ import {
 import RelayAppIcon from './RelayAppIcon'
 
 import { wireTopbar, topbarVals, searchVals } from '@/lib/dc/wiring'
-import { DIRECTORY_COMING_SOON } from '@/lib/launch'
 
 const NOTES = [
   {
@@ -135,6 +134,8 @@ class Component extends DCLogic {
         this.props.onLogout?.()
       },
       title: this.props.title ?? 'Overview',
+      searchTitle: this.props.app?.pro ? 'Search Providers' : 'Find a partner',
+      searchPlaceholder: this.props.app?.pro ? 'Search Providers…' : 'Find a partner…',
       is: { [this.props.page ?? 'overview']: true },
       openMenu: () => {
         this.setState({ menu: null })
@@ -143,8 +144,8 @@ class Component extends DCLogic {
       openSearch: () => {
         this.setState({ menu: null })
         this.props.onNavigate?.(
-          DIRECTORY_COMING_SOON ? 'requests' : 'directory',
-          DIRECTORY_COMING_SOON ? { view: 'sourcing', compose: true } : undefined,
+          this.props.app?.pro ? 'directory' : 'requests',
+          this.props.app?.pro ? undefined : { view: 'sourcing', compose: true },
         )
       },
       anyMenu: !!S.menu,
@@ -706,7 +707,7 @@ function template(v0, self) {
           <span
             data-r="m-show"
             onClick={v0.openSearch}
-            title={DIRECTORY_COMING_SOON ? 'Find a partner' : 'Search Providers'}
+            title={v0.searchTitle}
             style={{
               display: 'none',
               width: '34px',
@@ -763,7 +764,7 @@ function template(v0, self) {
                 onFocus={v0.onFocus}
                 onBlur={v0.onBlur}
                 onKeyDown={v0.appSearchKey}
-                placeholder={DIRECTORY_COMING_SOON ? 'Find a partner…' : 'Search Providers…'}
+                placeholder={v0.searchPlaceholder}
                 style={{
                   flex: '1',
                   minWidth: '0',

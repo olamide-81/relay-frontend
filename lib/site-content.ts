@@ -20,7 +20,7 @@ export type SiteContent = {
 }
 
 /** Pro prices shown across the site and app (USD; charged in NGN at checkout). */
-export const PRICE = { free: '$0', monthly: '$49', yearly: '$39', savePct: 20 }
+export const PRICE = { free: '$0', monthly: '$20', yearly: '$20', savePct: 0 }
 
 type Binding = { target: any; row?: (row: any) => any }
 

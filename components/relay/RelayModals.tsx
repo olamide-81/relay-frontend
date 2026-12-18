@@ -151,9 +151,9 @@ class Component extends DCLogic {
       total: R.fmt(R.TOTAL),
       preview: R.providers.length,
       perks: [
-        'Every region, including private bank partners',
-        'Unlimited compares and saved comparisons',
-        'Market news, reports and licence watch',
+        'The full provider catalogue',
+        'Unlimited compare of those providers',
+        'Unlimited partner requests',
         'Unlimited intro requests',
       ],
       orbit: [
@@ -172,7 +172,7 @@ class Component extends DCLogic {
 {
   const designVals = Component.prototype.renderVals
   const appVals = function () {
-    return { appPrice: PRICE.yearly }
+    return { appPrice: PRICE.monthly }
   }
   Component.prototype.renderVals = function () {
     const v = designVals.call(this)
@@ -548,9 +548,7 @@ function template(v0, self) {
                   maxWidth: '330px',
                 }}
               >
-                {'The free plan previews '}
-                {hole(v0.preview)}
-                {' Providers. Relay Pro opens the full directory across every region and category.'}
+                {'Free keeps the providers Relay sends you, and you can compare them any time. Pro is $20 a month and opens the catalogue.'}
               </div>{' '}
             </div>{' '}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxWidth: '300px' }}>
@@ -581,7 +579,7 @@ function template(v0, self) {
             </div>{' '}
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', marginTop: '4px' }}>
               <span style={{ fontSize: '26px', fontWeight: '500', letterSpacing: '-0.03em' }}>{hole(v0.appPrice)}</span>
-              <span style={{ fontSize: '12.5px', color: '#8a8f98' }}>Per seat / month, billed yearly</span>
+              <span style={{ fontSize: '12.5px', color: '#8a8f98' }}>per month</span>
             </div>{' '}
             <div style={{ display: 'flex', gap: '8px' }}>
               {' '}

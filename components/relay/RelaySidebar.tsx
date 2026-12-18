@@ -28,7 +28,6 @@ import {
   userAvatar,
   holeText,
 } from '@/lib/dc/runtime'
-import { DIRECTORY_COMING_SOON } from '@/lib/launch'
 
 const DEFAULT_FAVS = [
   { id: 'f1', label: 'EUR → USD payouts', kind: 'corridor' },
@@ -354,20 +353,6 @@ function template(v0, self) {
                 <span style={{ flex: '1', fontSize: '13.5px', fontWeight: '500', letterSpacing: '-0.006em' }}>
                   Directory
                 </span>
-                {DIRECTORY_COMING_SOON ? (
-                  <span
-                    style={{
-                      fontSize: '10px',
-                      fontWeight: '500',
-                      padding: '1px 5px',
-                      borderRadius: '4px',
-                      color: '#8a8f98',
-                      background: 'rgba(255,255,255,.06)',
-                    }}
-                  >
-                    Soon
-                  </span>
-                ) : null}{' '}
               </div>{' '}
               <div
                 onClick={v0.go?.providers}

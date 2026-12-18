@@ -8,6 +8,7 @@ export type Role = 'admin' | 'member' | 'viewer'
 export type Limits = {
   comparesPerMonth: number | null
   introsPerMonth: number | null
+  sourcingOpen: number | null
   shortlists: number | null
   bookmarks: number | null
   seats: number | null
@@ -16,7 +17,7 @@ export type Limits = {
 }
 
 export type UsageBar = { used: number; limit: number | null; v: string; w: string }
-export type Usage = { compares: UsageBar; intros: UsageBar; seats: UsageBar }
+export type Usage = { compares: UsageBar; intros: UsageBar; sourcing?: UsageBar; seats: UsageBar }
 
 export type Pricing = {
   rate: number

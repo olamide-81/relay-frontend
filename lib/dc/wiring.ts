@@ -10,7 +10,6 @@
  * written back with `quiet()` so they don't echo.
  */
 import { appApi, type MemberRow, type PipelineRow, type SourcingRow } from '@/lib/api/app'
-import { DIRECTORY_COMING_SOON } from '@/lib/launch'
 import { forgotPassword } from '@/lib/api/auth'
 import { ApiError } from '@/lib/api/simulate'
 import { PRICE } from '@/lib/site-content'
@@ -251,30 +250,31 @@ export function searchVals(this: any) {
     this.searchRef.current?.blur()
     this.props.onNavigate?.(page, params)
   }
+  const catalogueOpen = Boolean(this.props.app?.pro)
   const toDirectory = () =>
-    DIRECTORY_COMING_SOON
-      ? nav('requests', { view: 'sourcing', compose: true })
-      : nav('directory', { q: S.query.trim(), t: Date.now() })
+    catalogueOpen
+      ? nav('directory', { q: S.query.trim(), t: Date.now() })
+      : nav('requests', { view: 'sourcing', compose: true })
   if (!q) return { appSearchOpen: false, appResults: [], appSearchKey: () => {} }
 
   const rank = (s: string) => (s.startsWith(q) ? 0 : s.split(/\s+/).some((w) => w.startsWith(q)) ? 1 : s.includes(q) ? 2 : 9)
-  const providers = DIRECTORY_COMING_SOON
-    ? []
-    : (RELAY.providers as any[])
-    .map((p) => ({ p, r: Math.min(rank(p.name.toLowerCase()), rank(`${p.cat} ${p.hq} ${p.region}`.toLowerCase()) + 3) }))
-    .filter((x) => x.r < 9)
-    .sort((a, b) => a.r - b.r || b.p.score - a.p.score)
-    .slice(0, 6)
-    .map(({ p }) => ({ label: p.name, meta: `${p.cat} · ${p.hq}`, kind: p.kind, go: () => nav('provider', { id: p.id, from: 'directory' }) }))
+  const providers = this.props.app?.pro
+    ? (RELAY.providers as any[])
+        .map((p) => ({ p, r: Math.min(rank(p.name.toLowerCase()), rank(`${p.cat} ${p.hq} ${p.region}`.toLowerCase()) + 3) }))
+        .filter((x) => x.r < 9)
+        .sort((a, b) => a.r - b.r || b.p.score - a.p.score)
+        .slice(0, 6)
+        .map(({ p }) => ({ label: p.name, meta: `${p.cat} · ${p.hq}`, kind: p.kind, go: () => nav('provider', { id: p.id, from: 'directory' }) }))
+    : []
   const pages = SEARCH_PAGES.filter(([, label]) => label.toLowerCase().includes(q)).map(([key, label, kind]) => ({
     label,
     meta: 'Page',
     kind,
     go: () => nav(key),
   }))
-  const all = DIRECTORY_COMING_SOON
-    ? { label: `Find a partner for “${S.query.trim()}”`, meta: 'Enter', kind: 'globe', go: toDirectory }
-    : { label: `Search the directory for “${S.query.trim()}”`, meta: 'Enter', kind: 'globe', go: toDirectory }
+  const all = catalogueOpen
+    ? { label: `Search the directory for “${S.query.trim()}”`, meta: 'Enter', kind: 'globe', go: toDirectory }
+    : { label: `Find a partner for “${S.query.trim()}”`, meta: 'Enter', kind: 'globe', go: toDirectory }
   const items = [...providers, ...pages, all]
   const hi = Math.min(S.hi ?? 0, items.length - 1)
   const row = (it: any, i: number) => ({
@@ -563,7 +563,13 @@ export function sourcingVals(this: any, v: any) {
   const app: AppBridge | undefined = this.props.app
   if (!app) return {}
   const rows = new Map<string, any>(this.state.rows.map((r: any) => [r.code, r]))
+  const openLimit = app.data.limits.sourcingOpen
+  const openUsed = app.data.usage.sourcing?.used
   return {
+    partnerNote:
+      app.pro || openLimit == null
+        ? 'Providers we send stay in your account, ready to open and compare.'
+        : `Free includes ${openLimit} open requests at a time${openUsed != null ? ` · ${openUsed} open now` : ''}. A provider stays yours once we send it.`,
     rows: v.rows.map((x: any) => {
       const r = rows.get(x.code)
       const unseen = r?.unseen ?? (r?.options ?? []).length
@@ -1060,7 +1066,7 @@ export function settingsVals(this: any, v: any) {
   const seats = d.usage.seats
   const planNote =
     b.plan !== 'Pro'
-      ? 'Upgrade to Relay Pro for unlimited compares, intros and market signals.'
+      ? 'Pro is $20 a month and opens the provider catalogue. Free keeps the providers Relay sends you.'
       : b.complimentary
         ? 'Complimentary Pro from the Relay team.'
         : b.cancelAtPeriodEnd || b.status === 'canceled'
@@ -1077,9 +1083,12 @@ export function settingsVals(this: any, v: any) {
     seatLabel: seats.limit == null ? `${seats.used} of unlimited seats used` : `${seats.used} of ${seats.limit} seats used`,
     seatHint: seats.limit == null ? 'Pro includes unlimited seats.' : `${Math.max(0, seats.limit - seats.used)} seats left on the Free plan.`,
     usage: [
-      { label: 'Compares this month', v: d.usage.compares.v, w: d.usage.compares.w },
-      { label: 'Intro requests', v: d.usage.intros.v, w: d.usage.intros.w },
-      { label: 'Seats', v: d.usage.seats.v, w: d.usage.seats.w },
+      {
+        label: 'Open partner requests',
+        v: d.usage.sourcing?.v ?? '0 of 3',
+        w: d.usage.sourcing?.w ?? '0%',
+      },
+      { label: 'Intro requests this month', v: d.usage.intros.v, w: d.usage.intros.w },
     ],
     cycles: v.cycles.map((c: any) => (c.label.startsWith('Yearly') ? { ...c, label: `Yearly · save ${PRICE.savePct}%` } : c)),
     plans: v.plans.map((p: any) => {

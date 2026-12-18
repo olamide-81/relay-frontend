@@ -445,10 +445,10 @@ function template(v0, self) {
                         maxWidth: '460px',
                       }}
                     >
-                      {'Unlock the full directory. '}
+                      {'The catalogue is on Pro. '}
                       <span style={{ color: '#8a8f98' }}>
-                        {hole(v0.appMore)}
-                        {' more Providers across every region we cover.'}
+                        {hole(v0.appTotal)}
+                        {' providers, $20 a month. Free keeps the ones Relay sends you.'}
                       </span>
                     </div>{' '}
                     <div>
@@ -481,11 +481,9 @@ function template(v0, self) {
                       >
                         <span>
                           <span style={{ color: '#f7f8f8', fontWeight: '500' }}>{hole(v0.appVisible)}</span>
-                          {' of '}
-                          {hole(v0.appTotal)}
-                          {' visible on Free'}
+                          {' unlocked for you'}
                         </span>
-                        <span>Unlimited compares on Pro</span>
+                        <span>Pro · $20/month</span>
                       </div>{' '}
                     </div>{' '}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
@@ -507,7 +505,7 @@ function template(v0, self) {
                         }}
                         className={'dcp-1wwm6k1'}
                       >
-                        Upgrade to Pro
+                        Upgrade · $20/month
                       </span>{' '}
                       <span
                         onClick={v0.appComparePlans}
