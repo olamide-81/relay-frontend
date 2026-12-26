@@ -36,7 +36,7 @@
       },
       {
         "question": "Relayのセールスへの連絡方法は？",
-        "answer": "Contact sales経由でCalendlyから会話を予約するか、support@relay.gratebridge.comへメールしてください。製品アクセスはサイトのウェイトリストからご登録ください。"
+        "answer": "Contact sales経由でCalendlyから会話を予約するか、support@relay.gratebridge.comへメールしてください。ワークスペース作成はサイトからご登録ください。"
       }
     ],
     "reports": {
@@ -100,6 +100,8 @@
     "getInTouch": "お問い合わせ",
     "joinWaitlist": "ウェイトリストに登録",
     "joinWaitlistShort": "ウェイトリスト",
+    "signUp": "登録",
+    "signUpShort": "登録",
     "providers": "プロバイダー",
     "reports": "レポート",
     "research": "リサーチ",
@@ -561,7 +563,7 @@
         {
           "title": "お問い合わせ",
           "body": [
-            "製品アクセスはサイトのウェイトリストからご登録ください。パートナーシップやセールスの会話は、Calendlyで時間を予約するか、support@relay.gratebridge.comへメールしてください。"
+            "製品アクセスはサイトからご登録ください。パートナーシップやセールスの会話は、Calendlyで時間を予約するか、support@relay.gratebridge.comへメールしてください。"
           ]
         }
       ]

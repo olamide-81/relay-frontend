@@ -36,7 +36,7 @@
       },
       {
         "question": "如何联系 Relay 销售团队？",
-        "answer": "通过 Contact sales 在 Calendly 预约沟通，或发送邮件至 support@relay.gratebridge.com。也可在网站加入候补名单以获取产品访问权限。"
+        "answer": "通过 Contact sales 在 Calendly 预约沟通，或发送邮件至 support@relay.gratebridge.com。也可在网站注册以创建工作区。"
       }
     ],
     "reports": {
@@ -100,6 +100,8 @@
     "getInTouch": "联系我们",
     "joinWaitlist": "加入候补名单",
     "joinWaitlistShort": "候补名单",
+    "signUp": "注册",
+    "signUpShort": "注册",
     "providers": "服务商",
     "reports": "报告",
     "research": "研究",
@@ -561,7 +563,7 @@
         {
           "title": "联系我们",
           "body": [
-            "如需产品访问权限，请从网站加入候补名单。如需合作与销售沟通，请通过 Calendly 预约时间，或发送邮件至 support@relay.gratebridge.com。"
+            "如需产品访问权限，请从网站注册。如需合作与销售沟通，请通过 Calendly 预约时间，或发送邮件至 support@relay.gratebridge.com。"
           ]
         }
       ]

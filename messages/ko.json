@@ -36,7 +36,7 @@
       },
       {
         "question": "Relay 영업팀에 어떻게 연락하나요?",
-        "answer": "Contact sales를 통해 Calendly에서 대화를 예약하거나 support@relay.gratebridge.com으로 이메일을 보내세요. 제품 액세스를 위해 사이트에서 대기자 명단에 가입하세요."
+        "answer": "Contact sales를 통해 Calendly에서 대화를 예약하거나 support@relay.gratebridge.com으로 이메일을 보내세요. 워크스페이스를 만들려면 사이트에서 가입하세요."
       }
     ],
     "reports": {
@@ -100,6 +100,8 @@
     "getInTouch": "문의하기",
     "joinWaitlist": "대기자 명단 가입",
     "joinWaitlistShort": "대기자 명단",
+    "signUp": "가입",
+    "signUpShort": "가입",
     "providers": "제공업체",
     "reports": "리포트",
     "research": "리서치",
@@ -561,7 +563,7 @@
         {
           "title": "문의하기",
           "body": [
-            "제품 액세스는 사이트에서 대기자 명단에 가입하세요. 파트너십 및 세일즈 대화는 Calendly에서 시간을 예약하거나 support@relay.gratebridge.com으로 이메일을 보내세요."
+            "제품 액세스는 사이트에서 가입하세요. 파트너십 및 세일즈 대화는 Calendly에서 시간을 예약하거나 support@relay.gratebridge.com으로 이메일을 보내세요."
           ]
         }
       ]

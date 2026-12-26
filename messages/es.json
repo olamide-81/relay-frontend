@@ -36,7 +36,7 @@
       },
       {
         "question": "¿Cómo contacto al equipo comercial de Relay?",
-        "answer": "Agenda una conversación en Calendly vía Contact sales, o escribe a support@relay.gratebridge.com. Únete a la lista de espera en el sitio para acceso al producto."
+        "answer": "Agenda una conversación en Calendly vía Contact sales, o escribe a support@relay.gratebridge.com. Regístrate en el sitio para crear un espacio de trabajo."
       }
     ],
     "reports": {
@@ -101,6 +101,8 @@
     "getInTouch": "Contactar",
     "joinWaitlist": "Únete a la lista de espera",
     "joinWaitlistShort": "Lista de espera",
+    "signUp": "Registrarse",
+    "signUpShort": "Registro",
     "providers": "Proveedores",
     "reports": "Informes",
     "research": "Research",
@@ -563,7 +565,7 @@
         {
           "title": "Habla con nosotros",
           "body": [
-            "Para acceso al producto, únete a la lista de espera desde el sitio. Para partnerships y ventas, reserva en Calendly o escribe a support@relay.gratebridge.com."
+            "Para acceso al producto, regístrate desde el sitio. Para partnerships y ventas, reserva en Calendly o escribe a support@relay.gratebridge.com."
           ]
         }
       ]

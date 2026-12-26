@@ -36,7 +36,7 @@
       },
       {
         "question": "Bagaimana cara menghubungi sales Relay?",
-        "answer": "Jadwalkan percakapan di Calendly melalui Contact sales, atau email support@relay.gratebridge.com. Bergabunglah ke waitlist di situs untuk akses produk."
+        "answer": "Jadwalkan percakapan di Calendly melalui Contact sales, atau email support@relay.gratebridge.com. Daftar di situs untuk membuat workspace."
       }
     ],
     "reports": {
@@ -100,6 +100,8 @@
     "getInTouch": "Hubungi kami",
     "joinWaitlist": "Gabung waitlist",
     "joinWaitlistShort": "Waitlist",
+    "signUp": "Daftar",
+    "signUpShort": "Daftar",
     "providers": "Penyedia",
     "reports": "Laporan",
     "research": "Riset",
@@ -561,7 +563,7 @@
         {
           "title": "Hubungi kami",
           "body": [
-            "Untuk akses produk, gabung waitlist dari situs. Untuk kemitraan dan percakapan sales, jadwalkan waktu di Calendly atau email support@relay.gratebridge.com."
+            "Untuk akses produk, daftar dari situs. Untuk kemitraan dan percakapan sales, jadwalkan waktu di Calendly atau email support@relay.gratebridge.com."
           ]
         }
       ]

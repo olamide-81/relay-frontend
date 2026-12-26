@@ -36,7 +36,7 @@
       },
       {
         "question": "How do I contact Relay sales?",
-        "answer": "Book a conversation on Calendly via Contact sales, or email support@relay.gratebridge.com. Join the waitlist on the site for product access."
+        "answer": "Book a conversation on Calendly via Contact sales, or email support@relay.gratebridge.com. Sign up on the site to create a workspace."
       }
     ],
     "reports": {
@@ -94,6 +94,8 @@
     "getInTouch": "Get in touch",
     "joinWaitlist": "Join the waitlist",
     "joinWaitlistShort": "Waitlist",
+    "signUp": "Sign up",
+    "signUpShort": "Sign up",
     "providers": "Providers",
     "reports": "Reports",
     "research": "Research",
@@ -684,7 +686,7 @@
         {
           "title": "Talk to us",
           "body": [
-            "For product access, join the waitlist from the site. For partnerships and sales conversations, book time on Calendly or email support@relay.gratebridge.com."
+            "For product access, sign up from the site. For partnerships and sales conversations, book time on Calendly or email support@relay.gratebridge.com."
           ]
         }
       ]

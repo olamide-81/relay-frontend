@@ -1,10 +1,10 @@
 /**
- * Pre-launch switch. While sign up is closed (the default), /signup redirects to
- * /waitlist, every sign-up CTA points at the waitlist with waitlist copy, and
- * Google sign-up is hidden. Set NEXT_PUBLIC_SIGNUP_OPEN=true at launch.
+ * Sign-up is open. People can create a workspace from /signup and every public
+ * CTA. Set NEXT_PUBLIC_SIGNUP_OPEN=false to close sign up again: /signup then
+ * redirects to /waitlist, CTAs use waitlist copy, and Google sign-up is hidden.
  * Invite links (`/signup?invite=…`) always open the sign-up form.
  */
-export const SIGNUP_OPEN = process.env.NEXT_PUBLIC_SIGNUP_OPEN === 'true'
+export const SIGNUP_OPEN = process.env.NEXT_PUBLIC_SIGNUP_OPEN !== 'false'
 
 /**
  * Dashboard Directory stays closed until the provider catalogue is confirmed.

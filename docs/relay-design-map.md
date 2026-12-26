@@ -85,11 +85,11 @@ requests). The landing page has a static Sourcing section after How it works.
 
 ## Pre-launch waitlist (`design/relay-handoff/WAITLIST.md`)
 
-`NEXT_PUBLIC_SIGNUP_OPEN` (default off, read in `lib/launch.ts`; set at build time):
+`NEXT_PUBLIC_SIGNUP_OPEN` (default on, read in `lib/launch.ts`; set at build time). Set it to `false` to close sign up:
 - **Off:** `/signup` answers 307 → `/waitlist` (middleware), except invite links (`/signup?invite=…`, with
   `&email=` to prefill and lock the address). Every sign-up CTA (nav, landing, footer, pricing, Directory Page,
   Developers, Login) points at the waitlist with the waitlist copy, and Google sign-up is hidden. Google log in stays.
-- **On (launch):** the same CTAs go back to `/signup` with the original copy. `/waitlist` stays live.
+- **On (launch):** the same CTAs go to `/signup` with the original copy. `/waitlist` answers 307 → `/signup`.
 
 Designs read the switch as `{{ launch.* }}` (patches use `cta()`), so a new export keeps it.
 

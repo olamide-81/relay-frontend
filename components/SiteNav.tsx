@@ -5,7 +5,6 @@ import { useEffect, useId, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { LocaleSwitcher } from '@/components/LocaleSwitcher'
-import { useWaitlist } from '@/components/WaitlistModal'
 import './home.css'
 
 type Props = {
@@ -23,7 +22,6 @@ const CALENDLY =
  */
 export default function SiteNav({ solid = false }: Props) {
   const t = useTranslations()
-  const { openWaitlist } = useWaitlist()
   const [scrolled, setScrolled] = useState(solid)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuId = useId()
@@ -67,11 +65,6 @@ export default function SiteNav({ solid = false }: Props) {
 
   const closeMenu = () => setMenuOpen(false)
 
-  const openWaitlistFromMenu = () => {
-    closeMenu()
-    openWaitlist()
-  }
-
   const links = (
     <>
       <Link href="/#providers" onClick={closeMenu}>
@@ -114,13 +107,13 @@ export default function SiteNav({ solid = false }: Props) {
             <Link href="/signin" className="nav-overlay-login">
               {t('nav.login')}
             </Link>
-            <button type="button" className="nav-cta nav-cta--desktop" onClick={openWaitlist}>
-              <span className="nav-cta-full">{t('nav.joinWaitlist')}</span>
-              <span className="nav-cta-short">{t('nav.joinWaitlistShort')}</span>
+            <Link href="/signup" className="nav-cta nav-cta--desktop">
+              <span className="nav-cta-full">{t('nav.signUp')}</span>
+              <span className="nav-cta-short">{t('nav.signUpShort')}</span>
               <span className="nav-cta-icon" aria-hidden>
                 <Chevron />
               </span>
-            </button>
+            </Link>
             <MenuToggle
               open={menuOpen}
               menuId={menuId}
@@ -156,13 +149,13 @@ export default function SiteNav({ solid = false }: Props) {
             <Link href="/signin" className="nav-signin nav-hide-sm">
               {t('nav.login')}
             </Link>
-            <button type="button" className="nav-cta nav-cta--desktop" onClick={openWaitlist}>
-              <span className="nav-cta-full">{t('nav.joinWaitlist')}</span>
-              <span className="nav-cta-short">{t('nav.joinWaitlistShort')}</span>
+            <Link href="/signup" className="nav-cta nav-cta--desktop">
+              <span className="nav-cta-full">{t('nav.signUp')}</span>
+              <span className="nav-cta-short">{t('nav.signUpShort')}</span>
               <span className="nav-cta-icon" aria-hidden>
                 <Chevron />
               </span>
-            </button>
+            </Link>
             <MenuToggle
               open={menuOpen}
               menuId={menuId}
@@ -201,12 +194,12 @@ export default function SiteNav({ solid = false }: Props) {
             <Link href="/signin" className="nav-drawer-login" onClick={closeMenu}>
               {t('nav.login')}
             </Link>
-            <button type="button" className="nav-cta nav-cta--block" onClick={openWaitlistFromMenu}>
-              <span>{t('nav.joinWaitlist')}</span>
+            <Link href="/signup" className="nav-cta nav-cta--block" onClick={closeMenu}>
+              <span>{t('nav.signUp')}</span>
               <span className="nav-cta-icon" aria-hidden>
                 <Chevron />
               </span>
-            </button>
+            </Link>
           </div>
         </div>
       </div>

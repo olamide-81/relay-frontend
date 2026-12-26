@@ -4,7 +4,6 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { LocaleSwitcher } from '@/components/LocaleSwitcher'
-import { useWaitlist } from '@/components/WaitlistModal'
 import Reveal from '@/components/Reveal'
 import './home.css'
 
@@ -16,7 +15,6 @@ const CALENDLY =
  */
 export default function SiteFooter() {
   const t = useTranslations()
-  const { openWaitlist } = useWaitlist()
 
   return (
     <footer className="footer footer--cinema" id="footer">
@@ -50,9 +48,7 @@ export default function SiteFooter() {
                   <Link href="/#providers">{t('footer.providers')}</Link>
                   <Link href="/#directory">{t('footer.howItWorks')}</Link>
                   <Link href="/reports">{t('footer.reports')}</Link>
-                  <button type="button" className="footer-link-btn" onClick={openWaitlist}>
-                    {t('footer.joinWaitlist')}
-                  </button>
+                  <Link href="/signup">{t('footer.createAccount')}</Link>
                 </div>
               </div>
 

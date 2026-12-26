@@ -36,7 +36,7 @@
       },
       {
         "question": "Comment contacter l'équipe commerciale Relay ?",
-        "answer": "Réservez un entretien sur Calendly via Contact sales, ou écrivez à support@relay.gratebridge.com. Rejoignez la liste d'attente sur le site pour l'accès produit."
+        "answer": "Réservez un entretien sur Calendly via Contact sales, ou écrivez à support@relay.gratebridge.com. Inscrivez-vous sur le site pour créer un espace de travail."
       }
     ],
     "reports": {
@@ -101,6 +101,8 @@
     "getInTouch": "Nous contacter",
     "joinWaitlist": "Rejoindre la liste d'attente",
     "joinWaitlistShort": "Liste d'attente",
+    "signUp": "S'inscrire",
+    "signUpShort": "S'inscrire",
     "providers": "Prestataires",
     "reports": "Rapports",
     "research": "Recherche",
@@ -563,7 +565,7 @@
         {
           "title": "Nous contacter",
           "body": [
-            "Pour l’accès produit, rejoignez la liste d’attente depuis le site. Pour les partenariats et les échanges commerciaux, réservez un créneau Calendly ou écrivez à support@relay.gratebridge.com."
+            "Pour l’accès produit, inscrivez-vous depuis le site. Pour les partenariats et les échanges commerciaux, réservez un créneau Calendly ou écrivez à support@relay.gratebridge.com."
           ]
         }
       ]

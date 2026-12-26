@@ -19,10 +19,10 @@ export function useWaitlist() {
   return ctx
 }
 
-/** The legacy pages' "Join waitlist" buttons now open the /waitlist flow. */
+/** Legacy pages' primary CTA now opens sign up. */
 export function WaitlistProvider({ children }: { children: ReactNode }) {
   const locale = useLocale()
-  const openWaitlist = useCallback(() => window.location.assign(`/${locale}/waitlist`), [locale])
+  const openWaitlist = useCallback(() => window.location.assign(`/${locale}/signup`), [locale])
   const closeWaitlist = useCallback(() => {}, [])
 
   return (

@@ -27,10 +27,14 @@ export default async function middleware(req: NextRequest) {
   // Links from emails and Paystack carry no locale (/dashboard/…); next-intl redirects them to /en/…
   const first = req.nextUrl.pathname.split('/')[1]
   if (first && !(routing.locales as readonly string[]).includes(first)) return intl(req)
-  // Pre-launch: sign up is closed, so /signup goes to the waitlist (invite links still open it).
+  // Closed: /signup goes to the waitlist (invite links still open it).
+  // Open: leftover /waitlist links go to sign up so people can create an account.
   const [, locale, page] = req.nextUrl.pathname.split('/')
   if (!SIGNUP_OPEN && page === 'signup' && !req.nextUrl.searchParams.has('invite')) {
     return NextResponse.redirect(new URL(`/${locale}/waitlist${req.nextUrl.search}`, req.url), 307)
+  }
+  if (SIGNUP_OPEN && page === 'waitlist') {
+    return NextResponse.redirect(new URL(`/${locale}/signup${req.nextUrl.search}`, req.url), 307)
   }
   await refreshPages()
   // Pages switched off in the admin (defaults: config/site-pages.json) answer 404 without being deleted.
